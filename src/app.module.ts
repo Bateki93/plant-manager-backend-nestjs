@@ -9,22 +9,28 @@ import { ScheduleModule } from '@nestjs/schedule';
 @Module({
   imports: [
    
-    TypeOrmModule.forRoot({
-      type: 'postgres',         
-      host: 'localhost',        
-      port: 5432,               
-      username: 'postgres', 
-      password: '123456', 
-      database: 'plants_db',  
+    // TypeOrmModule.forRoot({
+    //   type: 'postgres',         
+    //   host: 'localhost',        
+    //   port: 5432,               
+    //   username: 'postgres', 
+    //   password: '123456', 
+    //   database: 'plants_db',  
+  
+    //   entities: [Plant, Watering], 
       
-      // TypeORM utilise cette liste pour créer les tables
-      entities: [Plant, Watering], 
-      
-      // Si true, TypeORM va créer/mettre à jour les tables à chaque lancement de l'app.
-      synchronize: true,
+    //   synchronize: true,
+    // }),
+     TypeOrmModule.forRoot({
+      type: 'postgres',
+      url: process.env.DATABASE_URL, // 💡 Lire l'URL de Render
+      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      synchronize: true, // À désactiver en vraie production !
+      ssl: { 
+        rejectUnauthorized: false // Souvent nécessaire pour Render/Heroku car ils utilisent des certificats auto-signés
+      }
     }),
-    
-    // 4. Import du Module de l'Application
+
     PlantsModule,
     ScheduleModule.forRoot(),
   ],
